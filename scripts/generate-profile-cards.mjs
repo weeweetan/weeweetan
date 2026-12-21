@@ -41,7 +41,8 @@ for (const { suffix, ...colors } of palettes) {
       { setHeader() {}, send(value) { svg = value; } },
     );
     assert(typeof svg === "string" && svg.includes("<svg"), `Empty card: ${filename}`);
-    assert(!/something went wrong/i.test(svg), `Failed to fetch statistics: ${filename}`);
+    // Error responses are SVGs too. The pinned renderer uses this group in successful cards.
+    assert(/<g\b[^>]*\sdata-testid="main-card-body"/.test(svg), `Failed to fetch statistics: ${filename}`);
     cards.push([filename, svg]);
   }
 }
